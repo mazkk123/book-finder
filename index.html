@@ -60,7 +60,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);overscroll-behav
 .fb{overflow-y:auto;padding:4px 16px 20px;display:grid;gap:22px}.fb h3{font-size:17px;margin-bottom:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ff{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 #dlg{width:min(820px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto}#cmp{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0}
-.dh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:1px solid var(--line);z-index:3}.dh .acts{margin:0}
+#dlg{scroll-padding-top:64px}.dh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:1px solid var(--line);z-index:3}.dh .acts{margin:0}
 .db{padding:20px 16px 60px}.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}.hero .cov{width:clamp(92px,24vw,140px);height:auto;aspect-ratio:2/3;align-self:start}.hero h2{font-size:clamp(23px,5vw,32px)}.hero>div>p{margin-top:6px}
 .db section{margin-top:28px}.db section>h3{font-size:21px;font-weight:900;margin-bottom:6px}
 .rows{list-style:none;margin:8px 0 0;padding:0}.rows li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.rows li::after{content:"";display:block;clear:both}
@@ -71,12 +71,34 @@ summary{min-height:46px;display:flex;align-items:center;font-weight:600;color:va
 .best{background:var(--sun);color:var(--sunk);padding:1px 8px;border-radius:6px;font-weight:700}
 .cite{background:var(--panel);padding:14px 16px;border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap;margin-top:10px}
 footer{margin-top:44px;padding:20px 0;border-top:1px solid var(--line)}
-.headrow h2{flex:none}#cstyle{width:auto;max-width:60%}@page{margin:2.2cm}
+.headrow h2{flex:none}@page{margin:2.2cm}
 textarea{font:inherit;font-size:16px;color:inherit;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;margin-top:4px;font-weight:400;display:block}
 .sheet{width:100%;max-width:640px;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto}.sheet form{display:grid;gap:12px;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .ref{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.ref pre{white-space:pre-wrap;margin:0;font-size:14px}.ref button{width:auto;border:0;background:none;color:var(--act);font-weight:600;padding:0;align-self:start}.ref .soft{grid-column:1/-1}.ref input{grid-column:1/-1;margin-top:6px}
 .person{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#print{display:none}
 @media print{body{padding:0;background:#fff;color:#000}body>*{display:none!important}body>#print{display:block!important;font:12pt/1.6 Georgia,serif;color:#000}#print h1{font-size:18pt;text-align:center}#print p{padding-left:36pt;text-indent:-36pt;margin:0 0 10pt;break-inside:avoid;overflow-wrap:anywhere}#print .by{text-align:center;padding:0;text-indent:0}#print a{color:#000}}
+body{font-size:17px}.in{max-width:760px}.soft{font-size:15.5px}
+header{padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px}header>svg{display:none}h1{font-size:24px}.lead{display:none;margin-top:6px;font-size:18px}
+#form{position:relative;display:block;margin-top:10px;max-width:none}#form input{height:52px;border-radius:26px;padding:0 60px 0 20px;font-size:17px;font-weight:400;appearance:none}#form input::-webkit-search-cancel-button{display:none}#form button{position:absolute;right:4px;top:4px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--plum);display:grid;place-items:center}#form svg{width:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+body:not(.search) #form{display:none}
+.home header{padding:calc(30px + env(safe-area-inset-top,0px)) 0 calc(clamp(170px,24vw,230px) + 28px)}.home header>svg{display:block;height:clamp(170px,24vw,230px)}.home h1{font-size:clamp(40px,11vw,56px)}.home .lead{display:block}.home #form{margin-top:18px}.home #results,body:not(.home) #home{display:none}
+main{padding-top:6px}#home{padding-top:18px}#home h2{font-size:21px;margin-bottom:12px}
+.tabs{display:flex;justify-content:space-between;gap:14px;max-width:460px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}.tabs button{width:auto;flex:none;border:0;border-radius:0;background:none;padding:0;min-height:48px;color:var(--soft);font-weight:600;border-bottom:3px solid transparent}.tabs [aria-pressed=true]{background:none;color:var(--ink);border-color:var(--act)}
+.bar3{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin:14px 0 10px}.bar3>*{font-size:15px;font-weight:600}.bar3 button{width:auto;padding:0 14px}
+.list{grid-template-columns:minmax(0,1fr)}.list>p,.empty{padding:24px 0}
+.res{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;padding:18px 0}.res .cov{width:60px;height:88px}.res .cov span{font-size:9.5px;padding:8px 4px 4px 11px}.res p{margin:0}
+.res h3{font-size:18px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-right:62px}.res h3>button::after{content:"";position:absolute;inset:0}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px!important}.res .sum{font-size:15.5px;margin-top:4px!important}
+.av{font-size:15.5px;margin-top:4px!important}.av b{color:var(--act)}
+.sv{position:absolute;right:0;top:10px;width:auto;border:0;background:none;color:var(--act);font-weight:600;font-size:15px;padding:0 0 0 12px;z-index:1}.sv[aria-pressed=true]{background:none;color:var(--ink)}
+.mini{display:flex;gap:18px;position:relative;z-index:1;width:max-content;max-width:100%}.mini button{width:auto;border:0;background:none;color:var(--act);font-weight:600;font-size:15px;padding:0;min-height:44px}.mini [aria-pressed=true]{background:none;color:var(--ink);text-decoration:underline}.saved h3{padding-right:0}
+nav div{grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}
+.seg.two{grid-template-columns:1fr 1fr;gap:0;margin:12px 0}.acc{border-bottom:1px solid var(--line)}.acc>summary{min-height:56px;color:var(--ink);font-size:17px;font-weight:700}.acc[open]{padding-bottom:20px}.acc>*+*{margin-top:12px}.acc>summary+*{margin-top:0}.acc h3{font-size:16px;margin-bottom:8px}.acc>h3{margin-top:18px}
+#elseD{margin-top:24px;border-top:1px solid var(--line)}#citeGo{margin:18px 0}#c-refs form{margin-top:14px}#addRef{grid-template-columns:minmax(0,1fr) 76px}#newP,#pex{margin-top:14px}
+.hero h2{line-height:1.2}#dMain{margin-top:20px}#dMain .big{display:flex;min-height:54px;font-size:18px;font-weight:700}#dMain>p{margin-top:8px;text-align:center}#dMain details{margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.three button{font-weight:600;font-size:16px;padding:0 6px}
+#dSum{margin:24px 0 14px;max-width:65ch}#dSum p.cut{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rows .shop{padding:6px 0}.note summary{min-height:40px;font-size:15px}.note summary:after{display:none}
 @media(max-width:360px){.fare{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -92,47 +114,44 @@ textarea{font:inherit;font-size:16px;color:inherit;width:100%;border-radius:10px
 <path stroke="#ffd166" stroke-width="6" stroke-linecap="round" d="m640 236 34-240M676 236 710-4M646 196h36M653 150h36M659 104h36M666 58h36M672 14h36"/>
 <path fill="#8a3a1c" d="M352 222h196v9H352zM366 231h9v32h-9zM525 231h9v32h-9z"/><path fill="#fff" d="M400 214q25-15 50-2 25-13 50 2v8H400z"/><path fill="#e8cfc9" d="M450 212q25-13 50 2v8h-50z"/><path stroke="#c98" stroke-width="2" d="M410 214q16-7 32 0M458 214q16-7 32 0" fill="none"/>
 <path fill="#1f6f77" d="M366 192q18-24 36 0z"/><path fill="#ffd166" d="M382 192h4v26h-4zM374 217h20v5h-20z"/><path fill="#fff3cf" opacity=".5" d="m368 193-10 28h52l-10-28z"/></svg>
-<div class="in"><div class="headrow"><h1>Book finder</h1><select id="money" aria-label="Currency"></select></div>
-<form id="form" role="search"><div class="wide sb"><label for="q">Title, author, topic, ISBN or DOI<input id="q" type="search" enterkeyhint="search" autocomplete="off"></label><button class="go">Search</button></div>
-<label>Looking for<select id="kind"></select></label><label>Language<select id="a_lang"></select></label></form></div></header>
+<div class="in"><h1>Book finder</h1><p class="lead">Search millions of free books, papers and journals.</p>
+<form id="form" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Title, author, topic, ISBN or DOI" placeholder="Title, author, topic or ISBN"><button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form></div></header>
 <main class="in">
-<section id="v-compare"><div class="seg" role="group" aria-label="View"><button data-mode="list" aria-pressed="true">List</button><button data-mode="covers" aria-pressed="false">Covers</button><button data-mode="picks" aria-pressed="false">Best picks</button></div>
-<div class="bar"><div class="chips" id="sorts" role="group" aria-label="Sort"></div><button id="fopen">Filters</button></div>
-<div class="meta"><p class="soft" id="count" aria-live="polite"></p><button id="csv">Export list</button></div><div id="status"></div>
-<div id="list" class="list"></div><button id="more" hidden>Load more</button>
-<div class="sec"><h2>Try another search</h2><div class="chips" id="presets"></div></div>
-<div class="sec"><h2>Free sites</h2><p class="soft">Free to read or download, though a few hold some items back. Each opens with your search filled in.</p><div class="links" id="free"></div></div>
-<div class="sec"><h2>Library catalogues and search engines</h2><p class="soft">Each opens with your search filled in.</p><div class="links" id="else"></div></div></section>
-<section id="v-short" hidden><h2>Shortlist</h2><div class="cards" id="w-short"></div></section>
-<section id="v-read" hidden><h2>Read</h2><div id="w-read"></div></section>
-<section id="v-journals" hidden><h2>Journals and their issues</h2><form id="jform" class="bar" style="margin-top:12px"><input id="jq" type="search" aria-label="Journal name or field" placeholder="Journal name or field"><button class="go" style="width:92px">Search</button></form><div class="chips" id="jchips"></div><div class="cards" id="w-jour"></div></section>
-<section id="v-cite" hidden><div class="seg" role="group" aria-label="Citation tools"><button data-ct="refs" aria-pressed="true">References</button><button data-ct="file" aria-pressed="false">From a file</button><button data-ct="people" aria-pressed="false">Contacts</button></div>
-<div id="c-refs"><div class="headrow" style="margin-top:14px"><h2>References</h2><select id="cstyle" aria-label="Citation style"></select></div>
-<p class="soft">Shortlisted works appear here on their own. Check the result against your style guide before you hand work in.</p>
-<div class="two" style="margin-top:10px"><label>Document title<input id="dTitle" placeholder="References"></label><label>Your name<input id="dName" autocomplete="name"></label></div>
-<form id="addRef" class="bar" style="margin-top:10px"><input id="addQ" aria-label="Add by DOI, ISBN or full reference" placeholder="Add a DOI, ISBN or full reference"><button class="go" style="width:80px">Add</button></form><p class="soft" id="addMsg" role="status"></p>
-<div id="w-cite"></div>
-<div class="acts"><button class="go" data-all="docx">Word document</button><button class="go" data-all="print">Print or save PDF</button><button data-all="copy">Copy all</button></div>
-<div class="acts"><button data-all="bib">.bib</button><button data-all="ris">.ris</button><button data-all="txt">.txt</button><button data-all="csv">.csv</button></div><button class="link" id="unomit" hidden></button></div>
-<div id="c-file" hidden><h2 style="margin-top:14px">Take the references out of a document</h2><p class="soft">Choose a PDF, Word or text file. It is read on your device and never uploaded. Looking references up sends only their text to Crossref.</p>
-<label style="margin-top:12px">Document<input id="xf" type="file" accept=".pdf,.docx,.txt,.md,.rtf,.bib,.ris,application/pdf" style="padding:9px 12px"></label>
-<label style="margin-top:12px">References found, one on each line. You can edit them or paste your own<textarea id="xt" rows="10"></textarea></label><p class="soft" id="xm" role="status"></p>
-<div class="acts"><button class="go" id="xadd">Look up and add</button><button id="xraw">Add as written</button><button id="xdl">Download as .txt</button></div></div>
-<div id="c-people" hidden><div class="headrow" style="margin-top:14px"><h2>Contacts</h2><button id="newP" style="width:auto">Add contact</button></div><p class="soft">Open a book or paper to add its author or publisher. Emails are filled in only when the author published one with the paper.</p><div id="w-people"></div><div class="acts" id="pex"><button data-pex="csv">Download .csv</button><button data-pex="vcf">Download for phone contacts</button></div></div></section>
+<section id="v-compare"><div class="tabs" id="kinds" role="group" aria-label="What to search"></div>
+<div id="home"><h2>Popular searches</h2><div class="wrapc" id="presets"></div></div>
+<div id="results"><div class="bar3"><button id="freeOnly" aria-pressed="false">Free only</button><select id="sort" aria-label="Sort by"></select><button id="fopen">Filters</button></div>
+<p class="soft" id="count" aria-live="polite"></p>
+<div id="list" class="list"></div><button id="more" hidden>Show more results</button>
+<details class="acc" id="elseD"><summary>Not here? Search other sites</summary><p class="soft">Each opens with your search filled in.</p><h3>Free to read</h3><div class="links" id="free"></div><h3>Library catalogues and search engines</h3><div class="links" id="else"></div></details>
+<button class="link" id="csv">Download these results as a spreadsheet</button></div></section>
+<section id="v-short" hidden><div class="seg two" role="group" aria-label="Saved lists"><button data-sv="short" aria-pressed="true">Saved</button><button data-sv="read" aria-pressed="false">Read</button></div><div id="w-short"></div><div id="w-read" hidden></div></section>
+<section id="v-cite" hidden><div class="seg two" role="group" aria-label="Citation tools"><button data-ct="refs" aria-pressed="true">References</button><button data-ct="people" aria-pressed="false">Contacts</button></div>
+<div id="c-refs"><label>Citation style<select id="cstyle"></select></label>
+<form id="addRef" class="bar"><input id="addQ" aria-label="Add by DOI, ISBN or full reference" placeholder="Add a DOI, ISBN or reference"><button class="go">Add</button></form><p class="soft" id="addMsg" role="status"></p>
+<div id="w-cite"></div><button class="link" id="unomit" hidden></button>
+<div class="two" id="citeGo"><button class="go" data-all="docx">Download Word</button><button data-all="copy">Copy all</button></div>
+<details class="acc" id="fileD"><summary>Add references from a PDF or Word file</summary><p class="soft">Your file is read on this device and never uploaded. Only the reference text goes to Crossref, to look it up.</p>
+<label>Document<input id="xf" type="file" accept=".pdf,.docx,.txt,.md,.rtf,.bib,.ris,application/pdf"></label>
+<label>References found, one on each line<textarea id="xt" rows="8" placeholder="Or paste your own here"></textarea></label><p class="soft" id="xm" role="status"></p>
+<button class="go" id="xadd">Look up and add</button><div class="two"><button id="xraw">Add as written</button><button id="xdl">Download .txt</button></div></details>
+<details class="acc"><summary>Title, name and other formats</summary><label>Document title<input id="dTitle" placeholder="References"></label><label>Your name<input id="dName" autocomplete="name"></label>
+<div class="wrapc" style="margin-top:14px"><button data-all="print">Print or PDF</button><button data-all="bib">.bib</button><button data-all="ris">.ris</button><button data-all="txt">.txt</button><button data-all="csv">.csv</button></div></details>
+<p class="soft">Check references against your style guide before you hand work in.</p></div>
+<div id="c-people" hidden><div id="w-people"></div><button id="newP">Add a contact</button><div class="two" id="pex"><button data-pex="vcf">Save to phone</button><button data-pex="csv">Download .csv</button></div></div></section>
 </main>
-<footer class="in"><p class="soft">Records come live from Open Library, Project Gutenberg (through Gutendex), the Internet Archive, Crossref and OpenAlex. Free files are public domain or open access as marked by each source, and copyright rules differ by country. Shop links earn no commission.</p></footer>
+<footer class="in"><p class="soft">Results come from Open Library, Project Gutenberg, the Internet Archive, Crossref and OpenAlex. Copyright rules differ by country. Shop links earn no commission.</p></footer>
 <div id="tray" hidden><div class="in"><p id="trayT"></p><button id="trayX">Clear</button><button class="go" id="trayGo">Compare</button></div></div>
 <div id="print"></div>
-<nav aria-label="Main"><div><button data-v="compare" aria-current><svg><path d="M4 7h16M4 12h11M4 17h7"/></svg>Compare</button><button data-v="short"><svg><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>Shortlist</button><button data-v="read"><svg><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Read</button><button data-v="journals"><svg><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Journals</button><button data-v="cite"><svg><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Cite</button></div></nav>
+<nav aria-label="Main"><div><button data-v="compare" aria-current><svg><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</button><button data-v="short"><svg><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Saved</button><button data-v="cite"><svg><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Cite</button></div></nav>
 <dialog id="fs" aria-label="Filters"><div class="fh"><h2>Filters</h2><button data-close aria-label="Close">×</button></div><div class="fb">
 <div><h3>Getting a copy</h3><div class="wrapc" id="fAccess"></div></div>
 <div><h3>File format</h3><div class="wrapc" id="fFmt"></div></div>
-<div><h3>Buying condition</h3><select id="cond" aria-label="Buying condition"></select><p class="soft">Sets which shops appear on each book.</p></div>
-<div><h3>Published</h3><div class="two"><label>From year<input id="a_from" type="number" inputmode="numeric" placeholder="Any"></label><label>To year<input id="a_to" type="number" inputmode="numeric" placeholder="Any"></label></div></div>
-<div><h3>Search inside</h3><div class="two"><label>Title<input id="a_title"></label><label>Author<input id="a_author"></label><label>Subject<input id="a_subject"></label><label>Journal or publisher<input id="a_pub"></label></div></div>
-<div><h3>Libraries searched</h3><div class="wrapc" id="fSrc"></div></div>
-<div><h3>More</h3><div class="wrapc" id="fMore"></div><label style="margin-top:12px">Cited at least<input id="minCite" type="number" inputmode="numeric" min="0" placeholder="Any number of times"></label></div>
-<details><summary>OpenAlex key (optional)</summary><p class="soft">OpenAlex limits searches without a key. A <a href="https://openalex.org/settings/api" target="_blank" rel="noopener">free key</a> raises the limit. It stays in this browser and goes only to OpenAlex.</p><input id="oakey" type="password" aria-label="OpenAlex API key" autocomplete="off"></details>
+<div><h3>Year published</h3><div class="two"><label>From<input id="a_from" type="number" inputmode="numeric" placeholder="Any"></label><label>To<input id="a_to" type="number" inputmode="numeric" placeholder="Any"></label></div></div>
+<div><h3>Language</h3><select id="a_lang" aria-label="Language"></select></div>
+<details class="acc"><summary>Advanced search</summary><div class="two"><label>Title<input id="a_title"></label><label>Author<input id="a_author"></label><label>Subject<input id="a_subject"></label><label>Journal or publisher<input id="a_pub"></label></div><label>Cited at least<input id="minCite" type="number" inputmode="numeric" min="0" placeholder="Any number of times"></label>
+<h3>Only show</h3><div class="wrapc" id="fMore"></div><h3>Libraries searched</h3><div class="wrapc" id="fSrc"></div></details>
+<details class="acc"><summary>Display and shopping</summary><h3>Show results as</h3><div class="wrapc"><button data-mode="list" aria-pressed="true">List</button><button data-mode="covers" aria-pressed="false">Covers</button><button data-mode="picks" aria-pressed="false">Best picks</button></div><label>Buying condition<select id="cond"></select></label><label>Currency<select id="money"></select></label>
+<label>OpenAlex key (optional)<input id="oakey" type="password" autocomplete="off"></label><p class="soft">OpenAlex limits searches without a key. A <a href="https://openalex.org/settings/api" target="_blank" rel="noopener">free key</a> raises the limit. It stays in this browser and goes only to OpenAlex.</p></details>
 </div><div class="ff"><button id="reset">Clear all</button><button class="go" id="fshow">Show results</button></div></dialog>
 <dialog id="mail" class="sheet" aria-label="Contact"></dialog>
 <dialog id="dlg" aria-label="Details"></dialog><dialog id="cmp" aria-label="Comparison"></dialog>
@@ -148,7 +167,7 @@ const plain=h=>new DOMParser().parseFromString(String(h??'').replace(/<\/(p|jats
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('bf_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('bf_'+k,JSON.stringify(v))}catch{}}};
 
 /* ---------- fixed lists: edit these to add shops, libraries or languages ---------- */
-const KINDS=[['all','Everything'],['book','Books'],['article','Journal articles'],['preprint','Preprints and theses']];
+const KINDS=[['all','All'],['book','Books'],['article','Articles'],['preprint','Preprints'],['journal','Journals']];
 const SRC={ol:'Open Library',pg:'Project Gutenberg',ia:'Internet Archive',cr:'Crossref',oa:'OpenAlex'};
 const LANG=[['en','English','eng'],['es','Spanish','spa'],['fr','French','fre'],['de','German','ger'],['it','Italian','ita'],['pt','Portuguese','por'],['la','Latin','lat'],['el','Greek','gre'],['ru','Russian','rus'],['ar','Arabic','ara'],['hi','Hindi','hin'],['zh','Chinese','chi'],['ja','Japanese','jpn']];
 const COND=[['any','Any condition'],['new','New'],['used','Second-hand'],['worn','Third-hand and well-read']];
@@ -210,7 +229,7 @@ const oaUrl=(path,o)=>{const u=new URL('https://api.openalex.org/'+path);for(con
 /* ---------- normalising ---------- */
 const person=n=>{n=String(n).replace(/,?\s*\(?\b\d{4}\??\s*-\s*(\d{4})?\)?\.?$/,'').trim();const m=n.split(/,\s*/);return m.length>=2&&m[1]?`${m[1]} ${m[0]}`:n};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const tidy=t=>String(t||'Untitled').replace(/\uFEFF/g,'').replace(/\s+\/\s.*$/,'').replace(/\s+/g,' ').trim();
+const tidy=t=>String(t||'Untitled').replace(/\uFEFF/g,'').replace(/\s+\/\s.*$/,'').replace(/\s+([:;,])/g,'$1').replace(/\s+/g,' ').trim();
 const mk=(src,url,o)=>({kind:'book',title:'Untitled',authors:[],year:0,langs:[],publisher:'',journal:'',volume:'',issue:'',pages:'',isbn:[],doi:'',issn:'',cover:'',summary:'',subjects:[],cites:null,refs:null,editions:0,ia:[],files:[],free:false,borrow:false,olKey:'',oaId:'',...o,title:tidy(o.title),sources:[{src,url}]});
 const keyOf=i=>{const short=norm(i.title.split(/[:;]/)[0]).replace(/^(on )?(the|a|an) /,'');const g=i.kind=='book'?'b':i.kind=='journal'?'j':'a';
  return g+'|'+(g=='b'?short:norm(i.title))+'|'+(g=='j'?i.issn:norm(i.authors[0]||'').split(' ').pop())};
@@ -256,9 +275,9 @@ async pg(p,n,s){if(p.doi||p.isbn||p.pub||!/all|book/.test(p.kind))return null;co
 async ia(p,n,s){if(p.doi||!/all|book/.test(p.kind))return null;const L=lucene,q=['mediatype:texts','collection:(americana OR toronto OR europeanlibraries OR library_of_congress OR biodiversity OR internetarchivebooks OR inlibrary)',p.q&&`(${L(p.q)})`,p.isbn&&'isbn:'+p.isbn,p.title&&`title:(${L(p.title)})`,p.author&&`creator:(${L(p.author)})`,p.subject&&`subject:(${L(p.subject)})`,p.pub&&`publisher:(${L(p.pub)})`,(p.from||p.to)&&`year:[${p.from||1000} TO ${p.to||2100}]`,p.lang&&`language:(${p.lang[2]} OR ${p.lang[1]})`].filter(Boolean).join(' AND ');
  const f=['identifier','title','creator','year','language','publisher','description','subject','format','isbn','access-restricted-item'].map(x=>'fl[]='+x).join('&');
  const r=await get(`https://archive.org/advancedsearch.php?q=${E(q)}&${f}&rows=${N}&page=${n}&output=json`,s);if(!r.response)throw new Error('search refused');return{list:r.response.docs.map(fromIa),total:r.response.numFound}},
-async cr(p,n,s){const u=new URL('https://api.crossref.org/'+(p.kind=='journal'?'journals':'works')),P=u.searchParams;
+async cr(p,n,s){const jr=p.kind=='journal'&&(i=>{const q=norm(term(p)),t=norm(i.title);return(t==q?1e12:t.startsWith(q+' ')?1e10:0)+i.editions});const u=new URL('https://api.crossref.org/'+(p.kind=='journal'?'journals':'works')),P=u.searchParams;
  if(p.kind=='journal'){if(!term(p))return null;P.set('query',[p.q,p.title,p.pub,p.subject].filter(Boolean).join(' ')||term(p));P.set('rows',400);const r=await get(u.href,s);
-  return{list:r.message.items.filter(j=>j.ISSN?.length).map(j=>mk('cr','https://portal.issn.org/resource/ISSN/'+j.ISSN[0],{kind:'journal',title:j.title,publisher:j.publisher||'',issn:j.ISSN[0],subjects:arr(j.subjects).map(x=>x.name||x),editions:j.counts?.['total-dois']||0})),total:r.message['total-results']}}
+  return{list:r.message.items.filter(j=>j.ISSN?.length).map(j=>mk('cr','https://portal.issn.org/resource/ISSN/'+j.ISSN[0],{kind:'journal',title:j.title,publisher:j.publisher||'',issn:j.ISSN[0],subjects:arr(j.subjects).map(x=>x.name||x),editions:j.counts?.['total-dois']||0})).sort((a,b)=>jr(b)-jr(a)).slice(0,40),total:0}}
  if(p.doi){const r=await get('https://api.crossref.org/works/'+E(p.doi),s);return{list:[fromCr(r.message)],total:1}}
  const T={book:['book','monograph','edited-book','reference-book'],article:['journal-article','proceedings-article'],preprint:['posted-content','dissertation'],all:['journal-article','proceedings-article','posted-content','book','monograph','edited-book']}[p.kind];
  const f=p.isbn?['isbn:'+p.isbn]:T.map(t=>'type:'+t);if(p.from)f.push('from-pub-date:'+p.from);if(p.to)f.push('until-pub-date:'+p.to);
@@ -269,7 +288,7 @@ async oa(p,n,s){if(p.isbn||p.pub||p.kind=='journal')return null;if(p.doi){return
  const r=await get(oaUrl('works',{search:[p.q,p.subject].filter(Boolean).join(' '),filter:f,'per-page':N,page:n,select:OAF}),s);return{list:r.results.map(fromOa),total:r.meta.count}}};
 
 /* ---------- search ---------- */
-async function search(more){const p=params();if(!term(p)){$('count').textContent='Type something to search for';return}
+async function search(more){const p=params();document.body.classList.toggle('home',!term(p));if(!term(p)){run++;ctl?.abort();writeHash();$('q').focus();return}
  go('compare');dirty=false;const me=++run;ctl?.abort();ctl=new AbortController();if(more)page++;else{page=1;items=[];srcState={}}
  writeHash();drawElse();$('more').hidden=true;$('count').textContent='Searching…';if(!more)$('list').innerHTML='';
  const use=checked('fSrc'),buckets={};
@@ -280,7 +299,7 @@ async function search(more){const p=params();if(!term(p)){$('count').textContent
   if(!more){const mix=[];for(let i=0;i<60;i++)for(const s of use)if(buckets[s]?.[i])mix.push(structuredClone(buckets[s][i]));items=add(mix,[])}else if(buckets[k])add(buckets[k],items);
   drawStatus();draw()}));
  if(me!=run)return;$('more').hidden=!use.some(k=>srcState[k]&&!srcState[k].done);draw(true)}
-const drawStatus=()=>$('status').innerHTML=Object.entries(srcState).filter(([,s])=>!s.skip).map(([k,s])=>`<span class="${s.err?'bad':''}">${SRC[k]}: ${s.err?esc(s.err):s.wait?'searching…':Number(s.total||0).toLocaleString()+' found'}</span>`).join('');
+const drawStatus=()=>{};
 
 /* ---------- filtering and list ---------- */
 const buyable=i=>i.kind=='book';
@@ -288,34 +307,35 @@ const fmts=i=>uniq([...i.files.map(f=>f.fmt),...(i.fm||[]),...(i.free&&i.olKey&&
 const shopsFor=c=>SHOPS.filter(s=>c=='any'||s[1].includes(c));
 function visible(){const a=checked('fAccess'),f=checked('fFmt'),src=checked('fSrc'),m=checked('fMore'),p=params(),mc=+$('minCite').value||0;
  const L=items.filter(i=>i.sources.some(s=>src.includes(s.src))&&(!a.length||a.some(x=>x=='buy'?buyable(i):i[x]))&&(!f.length||f.some(x=>fmts(i).includes(x)))&&(!mc||(i.cites||0)>=mc)&&(!m.includes('short')||has(saved,i))&&(!m.includes('unread')||!has(read,i))&&(!m.includes('sum')||i.summary)&&(!(p.from||p.to)||i.year&&(!p.from||i.year>=p.from)&&(!p.to||i.year<=p.to))&&(!p.lang||!i.langs.length||i.langs.includes(p.lang[0])));
- const by={new:(a,b)=>b.year-a.year,old:(a,b)=>(a.year||9999)-(b.year||9999),cites:(a,b)=>(b.cites||0)-(a.cites||0),eds:(a,b)=>b.editions-a.editions,title:(a,b)=>a.title.localeCompare(b.title)}[sort];return by?L.sort(by):L}
+ const words=norm(term(p)).split(' ').filter(w=>w.length>2),hit=i=>{const t=norm(i.title+' '+i.authors.join(' '));if(!words.every(w=>t.includes(w)))return 0;const h=norm(i.title.split(/[:;]/)[0]).replace(/^(the|an?) /,''),q=words.join(' ');return h==q?3:h.startsWith(q)?2:1};
+ const by={rel:words.length&&kind!='journal'?(a,b)=>hit(b)-hit(a):null,new:(a,b)=>b.year-a.year,old:(a,b)=>(a.year||9999)-(b.year||9999),cites:(a,b)=>(b.cites||0)-(a.cites||0),eds:(a,b)=>b.editions-a.editions,title:(a,b)=>a.title.localeCompare(b.title)}[sort];return by?L.sort(by):L}
 const cover=(i,tag='button')=>{let h=0;for(const c of i.title)h=h*31+c.charCodeAt(0)|0;const[b,c]=CLOTH[Math.abs(h)%CLOTH.length];return`<${tag} class="cov" ${tag=='button'?`data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true"`:''} style="background:${b};color:${c}"><span>${esc(i.title.slice(0,70))}</span>${safe(i.cover)?`<img loading="lazy" alt="" src="${esc(safe(i.cover))}">`:''}</${tag}>`};
 const KN={book:'Book',article:'Article',preprint:'Preprint or thesis',journal:'Journal'};
 const by=i=>i.authors.length?i.authors.slice(0,3).join(', ')+(i.authors.length>3?' and others':''):'';
 const metaLine=i=>[by(i),i.year||'',i.journal&&i.journal+(i.volume?' '+i.volume:'')+(i.issue?'('+i.issue+')':''),i.kind=='journal'?i.publisher:''].filter(Boolean).join(' · ');
 const tags=i=>`<div class="tags"><span class="tag">${KN[i.kind]}</span>${fmts(i).map(f=>`<span class="tag">${f}</span>`).join('')}${i.kind!='journal'&&i.editions>1?`<span class="tag">${i.editions} editions</span>`:''}${i.cites!=null?`<span class="tag">Cited ${i.cites.toLocaleString()} times</span>`:''}</div>`;
 const has=(L,i)=>L.some(x=>x.id==i.id);
-const TOG={save:['Shortlist','Shortlisted'],read:['Read','Read it'],cmp:['Compare','Comparing']},listOf=k=>({save:saved,read,cmp:compare})[k];
+const TOG={save:['Save','Saved'],read:['Mark as read','Read'],cmp:['Compare','Comparing']},listOf=k=>({save:saved,read,cmp:compare})[k];
 const tog=(k,i)=>{const on=has(listOf(k),i);return`<button data-${k}="${esc(i.id)}" aria-pressed="${on}">${TOG[k][+on]}</button>`};
-const toggles=i=>i.kind=='journal'?'':['save','read','cmp'].map(k=>tog(k,i)).join('');
+const avail=i=>{const f=fmts(i),l=low(i);const a=i.free?`<b>Free</b>${f.length?' '+f.slice(0,3).join(', '):''}`:i.borrow?'<b>Borrow</b> online':i.kind=='journal'?`${i.editions.toLocaleString()} articles`:i.kind=='book'?(l?`<b>${sym[money]}${l[1].toFixed(2)}</b> at ${esc(l[0])}`:'Buy or find in a library'):'On publisher’s site';
+ return a+(i.kind=='book'?i.editions>1?` · ${i.editions.toLocaleString()} editions`:'':i.cites?` · Cited ${i.cites.toLocaleString()} times`:'')};
 const sym={USD:'$',GBP:'£',EUR:'€',CAD:'C$',AUD:'A$',INR:'₹'};
 const fare=i=>{const l=low(i);const[a,b]=i.free?['Free',fmts(i).slice(0,2).join(', ')||'to read']:l?[sym[money]+l[1].toFixed(2),'at '+l[0]]:i.borrow?['Loan','online library']:i.kind=='book'?['Buy','or library']:i.kind=='journal'?[i.editions.toLocaleString(),'records']:['Check','publisher page'];return`<div class="fare${i.free?' free':''}">${esc(a)}<small>${esc(b)}</small></div>`};
-const card=i=>{known.set(i.id,i);return`<article><div class="it">${cover(i)}<div><div class="top"><h3><button data-open="${esc(i.id)}">${esc(i.title)}</button></h3>${fare(i)}</div><p class="soft">${esc(metaLine(i))}</p>${tags(i)}</div></div>${i.summary?`<p class="sum">${esc(i.summary.slice(0,400))}</p>`:''}<p class="soft">From ${i.sources.map(s=>ext(s.url,SRC[s.src],'')).join(', ')}</p><div class="acts">${toggles(i)}</div><button class="go" data-open="${esc(i.id)}">${i.kind=='journal'?'Browse issues':i.free?'Download and details':buyable(i)?'Find a copy':'See details'}</button></article>`};
-const tile=i=>{known.set(i.id,i);return`<div class="tile">${cover(i)}<button data-open="${esc(i.id)}">${esc(i.title)}</button>${fare(i)}</div>`};
-const rowOf=i=>{known.set(i.id,i);return`<button class="lvl" data-open="${esc(i.id)}"><span><strong>${esc(i.title)}</strong><span class="soft">${esc(metaLine(i))}</span></span>${fare(i)}</button>`};
+const short=t=>t.length>84?t.slice(0,80).replace(/[\s,:;]+\S*$/,'')+'…':t;
+const card=(i,inSaved)=>{known.set(i.id,i);return`<article class="res${inSaved?' saved':''}">${cover(i)}<div><h3><button data-open="${esc(i.id)}">${esc(short(i.title))}</button></h3><p class="soft one">${esc(metaLine(i))}</p><p class="av">${avail(i)}</p>${inSaved?`<div class="mini">${tog('cmp',i)}${tog('read',i)}<button data-save="${esc(i.id)}">Remove</button></div>`:i.summary?`<p class="soft sum">${esc(i.summary.slice(0,260))}</p>`:''}</div>${inSaved||i.kind=='journal'?'':tog('save',i).replace('<button','<button class="sv"')}</article>`};
+const tile=i=>{known.set(i.id,i);return`<div class="tile">${cover(i)}<button data-open="${esc(i.id)}">${esc(i.title)}</button><p class="soft">${avail(i)}</p></div>`};
+const rowOf=i=>{known.set(i.id,i);return`<button class="lvl" data-open="${esc(i.id)}"><span><strong>${esc(i.title)}</strong><span class="soft">${esc(metaLine(i))}</span><span class="av">${avail(i)}</span></span></button>`};
 function picks(L){const top=(f,L2=L)=>[...L2].filter(f).sort((a,b)=>f(b)-f(a))[0];
  return[['Best free download',top(i=>i.free&&fmts(i).length),i=>fmts(i).join(', ')+' at no cost'],['Most cited',top(i=>i.cites),i=>`Cited ${i.cites.toLocaleString()} times`],['Most printed, so easiest to find used',top(i=>i.kind=='book'&&i.editions>1&&i.editions),i=>i.editions+' editions on record'],['Newest',top(i=>i.year),i=>'Published '+i.year],['Borrow online',top(i=>i.borrow&&!i.free&&1),()=>'Lending copy at the Internet Archive'],['Cheapest you found',[...L].filter(low).sort((a,b)=>low(a)[1]-low(b)[1])[0],i=>sym[money]+low(i)[1].toFixed(2)+' at '+low(i)[0]]].filter(x=>x[1]).map(([h,i,w])=>`<div class="pickrow"><h3>${h}</h3><p class="soft">${esc(w(i))}</p>${rowOf(i)}</div>`).join('')}
 function draw(done){const L=visible(),busy=!done&&Object.values(srcState).some(s=>s.wait);
- $('list').className=mode;$('list').innerHTML=mode=='list'?L.map(card).join(''):mode=='covers'?L.map(tile).join(''):picks(L);
- $('count').textContent=busy?`${L.length} so far…`:`${L.length} of ${items.length} results`;
+ $('list').className=mode;$('list').innerHTML=mode=='list'?L.map(i=>card(i)).join(''):mode=='covers'?L.map(tile).join(''):picks(L);
+ const bad=Object.entries(srcState).filter(([,x])=>x.err).map(([k])=>SRC[k]);$('count').textContent=`${L.length} result${L.length==1?'':'s'}`+(busy?', still searching…':L.length<items.length?` (${items.length-L.length} hidden by filters)`:'')+(bad.length&&!busy?`. No answer from ${bad.join(' or ')}.`:'');$('freeOnly').setAttribute('aria-pressed',checked('fAccess').includes('free'));
  if(!L.length&&!busy)$('list').innerHTML=`<p>${items.length?'Your filters hide all '+items.length+' results loaded so far. Clear a filter or load more.':Object.values(srcState).some(s=>s.err)?'Some libraries did not answer, so results may be missing. Search again in a moment.':'No library had a match. Try fewer words, or check the spelling.'}</p>`;
- const n=document.querySelectorAll('#fs .chip input:checked').length-checked('fSrc').length+['a_title','a_author','a_subject','a_pub','a_from','a_to','minCite'].filter(x=>$(x).value).length;$('fopen').textContent=n?`Filters (${n})`:'Filters';$('fopen').classList.toggle('has',n>0);$('fshow').textContent=dirty?'Search with these':`Show ${L.length} result${L.length==1?'':'s'}`;tray();drawLists()}
-const drawLists=()=>{$('w-short').innerHTML=saved.length?saved.map(card).join(''):'<p class="empty">Nothing shortlisted yet. Tap Shortlist on a result and it stays here, on this device.</p>';
- $('w-read').innerHTML=read.length?read.map(rowOf).join(''):'<p class="empty">Tap Read on anything you have finished. You can then hide it from results in Filters.</p>';
+ const n=document.querySelectorAll('#fs .chip input:checked').length-checked('fSrc').length+['a_title','a_author','a_subject','a_pub','a_from','a_to','a_lang','minCite'].filter(x=>$(x).value).length;$('fopen').textContent=n?`Filters (${n})`:'Filters';$('fopen').classList.toggle('has',n>0);$('fshow').textContent=dirty?'Search with these':`Show ${L.length} result${L.length==1?'':'s'}`;tray();drawLists()}
+const drawLists=()=>{$('w-short').innerHTML=saved.length?saved.map(i=>card(i,true)).join(''):'<p class="empty">Nothing saved yet. Tap Save on a search result to keep it here.</p>';
+ $('w-read').innerHTML=read.length?read.map(i=>card(i,true).replace(/<button data-save=.*?<\/button>/,'')).join(''):'<p class="empty">Mark a saved book as read and it appears here.</p>';
  drawRefs();drawPeople()};
-const drawJ=()=>$('w-jour').innerHTML=journals.map(card).join('');
-async function jSearch(q){$('jq').value=q;if(!q.trim())return;$('w-jour').innerHTML='<p class="soft">Searching…</p>';try{const r=await API.cr({kind:'journal',q},1);const n=norm(q),rank=i=>{const t=norm(i.title);return(t==n?1e12:t.startsWith(n+' ')?1e10:0)+i.editions};journals=r.list.sort((a,b)=>rank(b)-rank(a)).slice(0,40);journals.forEach(newId);if(journals.length)drawJ();else $('w-jour').innerHTML='<p>No journal had a match. Try one word from its name.</p>'}catch{$('w-jour').innerHTML='<p>Crossref did not answer. Try again in a moment.</p>'}}
-function go(v){view=v;for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!='v-'+v;for(const a of document.querySelectorAll('nav button'))a.toggleAttribute('aria-current',a.dataset.v==v);tray()}
+function go(v){view=v;document.body.classList.toggle('search',v=='compare');document.body.classList.toggle('home',v=='compare'&&!term(params()));for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!='v-'+v;for(const a of document.querySelectorAll('nav button'))a.toggleAttribute('aria-current',a.dataset.v==v);tray()}
 function tray(){$('tray').hidden=!compare.length||view!='compare'&&view!='short';$('trayT').textContent=`${compare.length} of 4: `+compare.map(i=>i.title).join(', ');$('trayGo').disabled=compare.length<2;$('trayGo').textContent=compare.length<2?'Add one more':'Compare'}
 const drawElse=()=>{const t=term(params());$('free').innerHTML=[...FREE,...LIBS.filter(l=>FREEISH.test(l[0]))].map(([n,u])=>ext(u(t),n)).join('');$('else').innerHTML=LIBS.filter(l=>!FREEISH.test(l[0])).map(([n,u])=>ext(u(t),n)).join('')};
 
@@ -347,8 +367,8 @@ const code=st=>st=='bib'||st=='ris',numbered=st=>st=='iee'||st=='van';
 const omitted=i=>omit.includes(i.id);
 const refList=()=>{const L=[];for(const i of[...saved,...extra])if(!omitted(i)&&!L.some(x=>x.id==i.id||x.doi&&i.doi&&x.doi.toLowerCase()==i.doi.toLowerCase()))L.push(i);return numbered(style)?L:L.sort((a,b)=>{const k=i=>norm(i.raw?i.title:(i.authors[0]?nameP(i.authors[0]).l:i.title.replace(/^(the|an?) /i,'')));return k(a).localeCompare(k(b))||a.year-b.year})};
 const lead=(n,st=style)=>st=='iee'?`[${n+1}] `:st=='van'?`${n+1}. `:'';
-function drawRefs(){const L=refList();$('w-cite').innerHTML=L.length?L.map((i,n)=>`<div class="ref">${code(style)?`<pre>${esc(cite(i))}</pre>`:`<div>${lead(n)}${toHtml(cite(i))}</div>`}<button data-unref="${esc(i.id)}" aria-label="Remove ${esc(i.title.slice(0,60))}">Remove</button>${code(style)?'':`<p class="soft">${i.raw?'Kept as written in your document':'In the text: '+esc(intext(i,n+1))}</p><input data-note="${esc(i.id)}" aria-label="Note for the document" placeholder="Note to print under it (optional)" value="${esc(refNotes[i.id]||'')}">`}</div>`).join(''):'<p class="empty">Shortlist a book or paper, add a DOI above, or pull references out of a document.</p>';
- const o=[...saved,...extra].filter(omitted).length;$('unomit').hidden=!o;$('unomit').textContent=`Put back ${o} removed`}
+function drawRefs(){const L=refList();$('w-cite').innerHTML=L.length?L.map((i,n)=>`<div class="ref">${code(style)?`<pre>${esc(cite(i))}</pre>`:`<div>${lead(n)}${toHtml(cite(i))}</div>`}<button data-unref="${esc(i.id)}" aria-label="Remove ${esc(i.title.slice(0,60))}">Remove</button>${code(style)?'':`<div class="soft">${i.raw?'Kept as written':'In the text: '+esc(intext(i,n+1))}<details class="note"${refNotes[i.id]?' open':''}><summary>Add a note</summary><input data-note="${esc(i.id)}" aria-label="Note printed under this reference" value="${esc(refNotes[i.id]||'')}"></details></div>`}</div>`).join(''):'<p class="empty">Saved books and papers appear here as references. You can also add your own above.</p>';
+ const o=[...saved,...extra].filter(omitted).length;$('unomit').hidden=!o;$('unomit').textContent=`Put back ${o} removed`;$('citeGo').hidden=!L.length}
 function addRefs(L){let n=0;for(const i of L){i.id||(i.raw?i.id='r:'+hash(i.title):newId(i));if(omitted(i)){omit=omit.filter(x=>x!=i.id);n++}if(!has(extra,i)&&!has(saved,i)&&!extra.some(x=>x.doi&&x.doi.toLowerCase()==i.doi?.toLowerCase())){extra.push(i);n++}}keepRefs();drawRefs();return n}
 const keepRefs=()=>{store.set('extra',extra);store.set('omit',omit);store.set('refNotes',refNotes)};
 const rawRef=t=>({...mk('cr','',{title:'x'}),title:t.trim(),sources:[],raw:true,kind:'article'});
@@ -410,7 +430,7 @@ function drawFound(i,w){const A=arr(w?.authorships).map((a,n)=>{const org=arr(a.
  put('dWho',(i.kind=='book'&&i.year&&i.year<1930?'<p class="soft">This is an old work, so the author will not be reachable. For questions about a modern edition, try its publisher.</p>':'')+(found.length?`<ul class="rows">${found.map(personRow).join('')}</ul>`:'<p class="soft">No author or publisher is listed.</p>'))}
 const keepP=()=>{store.set('people',people);drawPeople()};
 function addPerson(p){let x=people.find(y=>norm(y.name)==norm(p.name)&&(!y.email||!p.email||y.email==p.email));if(x){x.email||=p.email;x.org||=p.org;x.works=uniq([...x.works,p.work])}else{x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:p.name,role:p.role,org:p.org,email:p.email,orcid:p.orcid,note:'',works:uniq([p.work])};people.push(x)}keepP();return x}
-function drawPeople(){$('pex').hidden=!people.length;$('w-people').innerHTML=people.length?[...people].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<div class="person"><h3>${esc(p.name)}</h3><p class="soft">${esc([p.role,p.org].filter(Boolean).join(', '))}</p><p>${p.email?esc(p.email):findMail(p.name,p.org)}</p>${p.works.length?`<p class="soft">About: ${esc(p.works.join('; '))}</p>`:''}${p.note?`<p>${esc(p.note)}</p>`:''}${p.sent?`<p class="soft">Email drafted ${esc(p.sent)}</p>`:''}<div class="acts"><button data-mailp="${p.id}">Write email</button><button data-editp="${p.id}">Edit</button></div></div>`).join(''):'<p class="empty">No contacts yet.</p>'}
+function drawPeople(){$('pex').hidden=!people.length;$('w-people').innerHTML=people.length?[...people].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<div class="person"><h3>${esc(p.name)}</h3><p class="soft">${esc([p.role,p.org].filter(Boolean).join(', '))}</p><p>${p.email?esc(p.email):findMail(p.name,p.org)}</p>${p.works.length?`<p class="soft">About: ${esc(p.works.join('; '))}</p>`:''}${p.note?`<p>${esc(p.note)}</p>`:''}${p.sent?`<p class="soft">Email drafted ${esc(p.sent)}</p>`:''}<div class="acts"><button data-mailp="${p.id}">Write email</button><button data-editp="${p.id}">Edit</button></div></div>`).join(''):'<p class="empty">No contacts yet. Open a book or paper and choose Contact the author to add one.</p>'}
 const LETTERS={copy:['Ask for a copy',w=>`Request for a copy of “${w}”`,w=>`I am interested in your work “${w}”, but I do not have access to the full text. Would you be willing to share a copy, or point me to a version I can read?`],
 use:['Ask permission to reuse',w=>`Permission to reuse material from “${w}”`,w=>`I would like to ask permission to reuse material from “${w}”.\n\nWhat I would like to use: \nWhere it will appear: \n\nPlease let me know whether this is possible, and any wording or fee you require.`],
 ask:['Ask a question',w=>`Question about “${w}”`,w=>`I have been reading “${w}” and have a question about it.\n\n`],
@@ -436,15 +456,23 @@ const shopUrl=(s,i,c,t)=>s[0]=='Biblio'&&!/^\d{9,12}[\dXx]$/.test(t)?`https://ww
 const refLi=(t,u,sub)=>`<li>${safe(u)?ext(u,t,''):esc(t)}${sub?`<br><span class="soft">${esc(sub)}</span>`:''}</li>`;
 const itemLi=x=>{known.has(x.id)||known.set(x.id,x);return`<li><button class="btn" style="float:right;margin-left:10px" data-open="${esc(x.id)}">Open</button>${ext(x.sources[0].url,x.title,'')}<br><span class="soft">${esc(metaLine(x))}${x.free?' · Free':''}</span></li>`};
 const put=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
-function drawShops(i,t=buyTerm(i)){const c=$('cond').value;put('dShops',`<div class="wrapc" role="group" aria-label="Condition">${COND.map(([v,n])=>`<button data-cond="${v}" aria-pressed="${v==c}">${n}</button>`).join('')}</div>
-<p class="soft">Shops do not share live prices for free, so check each one and type in what you see. The comparison picks out the lowest. ${c=='worn'?'Shops do not track how many owners a book has had. This view uses their lowest grade or lowest price first where the shop allows it.':''}</p><ul class="rows">${shopsFor(c).map(s=>`<li class="shop"><span>${ext(shopUrl(s,i,c,t),s[0],'')}<br><span class="soft">${s[1].map(x=>COND.find(y=>y[0]==x)[1]).join(', ')}</span></span><input class="ctl" type="number" min="0" step="0.01" placeholder="Price" aria-label="Price at ${esc(s[0])}" data-price="${esc(s[0])}" value="${esc(prices[i.id]?.[s[0]]??'')}"></li>`).join('')}</ul>`)}
-const sect=(h,id,body='<p class="soft">Loading…</p>')=>`<section><h3>${h}</h3><div id="${id}">${body}</div></section>`;
+function drawShops(i,t=buyTerm(i)){const c=$('cond').value,L=shopsFor(c),row=s=>`<li class="shop">${ext(shopUrl(s,i,c,t),s[0],'')}<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="${sym[money]} price" aria-label="Price at ${esc(s[0])}" data-price="${esc(s[0])}" value="${esc(prices[i.id]?.[s[0]]??'')}"></li>`;
+ put('dShops',`<div class="wrapc" role="group" aria-label="Condition">${[['any','All'],['new','New'],['used','Second-hand'],['worn','Third-hand']].map(([v,n])=>`<button data-cond="${v}" aria-pressed="${v==c}">${n}</button>`).join('')}</div><p class="soft" style="margin-top:10px">${c=='worn'?'Well-worn copies, cheapest or lowest grade first where the shop allows it. ':''}Note a price to compare it later.</p><ul class="rows">${L.slice(0,5).map(row).join('')}</ul>${L.length>5?`<details><summary>${L.length-5} more shops</summary><ul class="rows">${L.slice(5).map(row).join('')}</ul></details>`:''}`)}
+const acc=(h,id,body='<p class="soft">Loading…</p>',open)=>`<details class="acc"${open?' open':''}><summary>${h}</summary><div id="${id}">${body}</div></details>`;
+const ORDER={book:['EPUB','PDF','Kindle','HTML','Text','DjVu'],article:['PDF','HTML','EPUB','Text','DjVu','Kindle']};
+function drawMain(i,wait,failed){const O=ORDER[i.kind=='book'?'book':'article'],F=[...i.files].sort((a,b)=>O.indexOf(a.fmt)-O.indexOf(b.fmt)),lab=f=>f.fmt=='HTML'?'Read online':'Download '+f.fmt,loan=i.loan||(!F.length&&i.borrow&&i.ia[0]),big=(u,t)=>ext(u,t,'btn main big'),doi='https://doi.org/'+i.doi;
+ put('dMain',(F.length?big(F[0].url,lab(F[0]))+`<p class="soft">Free from ${esc(F[0].src)}${F[0].size?', '+F[0].size:''}</p>${F.length>1||loan?`<details><summary>Other formats</summary><div class="links">${F.slice(1).map(f=>ext(f.url,lab(f).replace('Download ','')+' from '+f.src)).join('')}${loan?ext('https://archive.org/details/'+E(loan),'Borrow a scan'):''}</div></details>`:''}`
+ :wait?'<p class="soft">Checking for a free copy…</p>':loan?big('https://archive.org/details/'+E(loan),'Borrow free online')+'<p class="soft">From the Internet Archive, with a free account</p>':i.free&&i.doi?big(doi,'Read free on publisher’s site'):buyable(i)?'<button class="go big" style="display:block" data-jump="dShops">Find a copy to buy</button><p class="soft">No free copy found</p>':i.doi?big(doi,'Go to publisher’s site')+'<p class="soft">It may charge. Other free sites are listed below.</p>':'<p class="soft">No copy found. Try the other sites below.</p>')+(failed?'<p class="soft">The Internet Archive did not answer, so some files may be missing.</p>':''))}
+const sumHtml=t=>`<p class="${t.length>380?'cut':''}">${esc(t)}</p>${t.length>380?'<button class="link" data-more>Read more</button>':''}`;
 const drawCite=i=>put('dCite',`<select id="dStyle" aria-label="Citation style">${opts(Object.entries(STY))}</select><div class="cite">${code(style)?esc(cite(i)):toHtml(cite(i))}</div>${code(style)||numbered(style)?'':`<p class="soft">In the text: ${esc(intext(i,1))}</p>`}<div class="acts"><button data-copy="1">Copy</button><button data-dl="docx">Word</button><button data-dl="bib">.bib</button><button data-dl="ris">.ris</button><button data-addref="1">Add to references</button></div>`)||($('dStyle')&&($('dStyle').value=style));
-const fileBtns=i=>i.files.map(f=>ext(f.url,`${f.fmt} · ${f.src}${f.size?' · '+f.size:''}`)).join('');
 function open(id){const i=known.get(id)||[...saved,...read,...compare].find(x=>x.id==id);if(!i)return;known.set(id,i);cur=i;const me=++detailRun,t=`${i.title.split(':')[0]} ${i.authors[0]||''}`.trim();
- $('dlg').innerHTML=`<div class="dh"><strong>${KN[i.kind]}</strong><button class="btn" data-close>Close</button></div><div class="db"><div class="hero">${cover(i,'div')}<div><h2>${esc(i.title)}</h2><p>${esc(metaLine(i))}</p>${tags(i)}<div class="acts">${toggles(i)}${i.doi?ext('https://doi.org/'+i.doi,'Publisher page'):''}</div></div></div>`+
- (i.kind=='journal'?sect('Issues','dIssues'):sect('Summary','dSum',i.summary?`<p>${esc(i.summary)}</p>`:undefined)+sect('Read and download','dFiles')+(buyable(i)?sect('Buy new or second-hand','dShops'):'')+sect('Free sites','dFree',`<div class="links">${(i.kind=='book'?FREE.slice(0,6):FREE.slice(6)).map(l=>ext(l[1](i.kind=='book'?i.title.split(':')[0]:i.title),l[0])).join('')}</div>`)+sect('Libraries and archives','dLibs',`<div class="links">${LIBS.filter(l=>l[2].includes(i.kind=='book'?'b':'a')).map(l=>ext(l[1](t),l[0])).join('')}</div>`)+(i.olKey?sect('Editions','dEds'):'')+sect('References it cites','dRefs')+(i.kind=='book'?sect('Articles that mention this title','dBy'):sect('Cited by','dBy'))+sect('Similar works','dSim')+(i.kind=='book'||i.authors.length||i.publisher?sect('Contact the author or publisher','dWho'):'')+sect('Cite this','dCite',''))+
- `<section><h3>Record</h3><p class="soft">${[i.publisher&&'Publisher: '+i.publisher,i.pages&&'Pages: '+i.pages,i.langs.length&&'Languages: '+i.langs.slice(0,8).map(langName).join(', '),i.isbn.length&&'ISBN: '+i.isbn.slice(0,4).join(', '),i.issn&&'ISSN: '+i.issn,i.doi&&'DOI: '+i.doi,i.subjects.length&&'Subjects: '+i.subjects.join(', ')].filter(Boolean).map(esc).join('<br>')}</p><p>${i.sources.map(s=>ext(s.url,'View on '+SRC[s.src],'')).join(' · ')}</p></section></div>`;
+ const books=i.kind=='book',J=i.kind=='journal',grid=L=>`<div class="links">${L.join('')}</div>`;
+ $('dlg').innerHTML=`<div class="dh"><span class="soft">${KN[i.kind]}</span><button class="btn" data-close>Close</button></div><div class="db"><div class="hero">${cover(i,'div')}<div><h2>${esc(i.title)}</h2><p class="soft">${esc(metaLine(i))}</p>${J?'':`<p class="av">${avail(i)}</p>`}</div></div>`+
+ (J?'<div id="dIssues" style="margin-top:20px"><p class="soft">Loading…</p></div>':`<div id="dMain"></div><div class="three">${tog('save',i)}${tog('cmp',i)}<button data-jump="dCite">Cite</button></div><div id="dSum">${i.summary?sumHtml(i.summary):''}</div>`
+ +(buyable(i)?acc('Buy new or second-hand','dShops','',!i.free&&!i.borrow):'')
+ +acc('Other places to find it','dLibs','<h3>Free to read</h3>'+grid((books?FREE.slice(0,6):FREE.slice(6)).map(l=>ext(l[1](books?i.title.split(':')[0]:i.title),l[0])))+'<h3 style="margin-top:18px">Libraries and search engines</h3>'+grid(LIBS.filter(l=>l[2].includes(books?'b':'a')).map(l=>ext(l[1](t),l[0]))))
+ +acc('Cite this','dCite','')+acc('Similar works','dSim')+acc(books?'Articles about it':'Cited by','dBy')+acc('References it cites','dRefs')+(i.olKey?acc('Editions','dEds'):'')+(books||i.authors.length||i.publisher?acc('Contact the author or publisher','dWho'):''))
+ +acc('Full record','dRec',`<p class="soft">${[i.publisher&&'Publisher: '+i.publisher,i.pages&&'Pages: '+i.pages,i.langs.length&&'Languages: '+i.langs.slice(0,8).map(langName).join(', '),i.isbn.length&&'ISBN: '+i.isbn.slice(0,4).join(', '),i.issn&&'ISSN: '+i.issn,i.doi&&'DOI: '+i.doi,i.subjects.length&&'Subjects: '+i.subjects.join(', ')].filter(Boolean).map(esc).join('<br>')}</p><p>${i.sources.map(s=>ext(s.url,'View on '+SRC[s.src],'')).join('<br>')}</p>`)+'</div>';
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
  const live=()=>me==detailRun;
  if(i.kind=='journal'){issues(i,live,1);return}
@@ -452,12 +480,11 @@ function open(id){const i=known.get(id)||[...saved,...read,...compare].find(x=>x
  drawCite(i);
  summary(i,live);files(i,live);if(i.olKey)editions(i,live);links(i,live)}
 async function summary(i,live){if(i.summary||!live())return;let s='';if(i.olKey)try{const w=await get(`https://openlibrary.org${i.olKey}.json`);s=plain(String(w.description?.value||w.description||'').replace(/\*+/g,''))}catch{}
- if(s)i.summary=s;if(live())put('dSum',s?`<p>${esc(s)}</p>`:'<p class="soft">No source supplies a summary for this one.</p>')}
-async function files(i,live){let failed=0;if(!i.iaDone&&i.ia.length){for(const id of i.ia.slice(0,5)){try{const m=await get('https://archive.org/metadata/'+E(id));if(m.metadata?.['access-restricted-item']=='true'){i.borrow=true;i.loan||=id;continue}
+ if(s)i.summary=s;if(live())put('dSum',s?sumHtml(s):'')}
+async function files(i,live){let failed=0;drawMain(i,!i.iaDone&&i.ia.length);if(!i.iaDone&&i.ia.length){for(const id of i.ia.slice(0,5)){try{const m=await get('https://archive.org/metadata/'+E(id));if(m.metadata?.['access-restricted-item']=='true'){i.borrow=true;i.loan||=id;continue}
   const got=new Set;for(const f of arr(m.files)){const k=iaFmt(f.format||'');if(!k||f.private=='true'||got.has(k)||/_encrypted|lcp/i.test(f.name+f.format))continue;got.add(k);i.files.push({fmt:k,url:`https://archive.org/download/${E(id)}/${f.name.split('/').map(E).join('/')}`,src:'Internet Archive',size:f.size?(f.size/1048576).toFixed(1)+' MB':''})}
   if(got.size){i.free=true;break}}catch{failed++}}if(!failed)i.iaDone=true}
- if(!live())return;const loan=i.loan||(!i.files.length&&i.borrow&&i.ia[0]);
- put('dFiles',(i.files.length?`<div class="acts">${fileBtns(i)}</div>`:'')+(loan?`<p>${ext('https://archive.org/details/'+E(loan),'Borrow from the Internet Archive')}</p>`:'')+(failed?'<p class="soft">The Internet Archive did not answer, so some files may be missing.</p>':'')||`<p class="soft">${i.free&&i.doi?`Free to read on the ${ext('https://doi.org/'+i.doi,'publisher page','')}.`:`No free copy is listed. ${buyable(i)?'Try the shops and libraries below.':i.doi?`Read it on the ${ext('https://doi.org/'+i.doi,'publisher page','')}, which may charge, or check the archives below for an open version.`:'Check the archives below.'}`}</p>`)}
+ if(live())drawMain(i,false,failed)}
 async function editions(i,live){let h;try{const r=await get(`https://openlibrary.org${i.olKey}/editions.json?limit=50`);
  const L=r.entries.map(e=>({y:(String(e.publish_date||'').match(/\d{4}/)||[''])[0],p:arr(e.publishers)[0]||'',f:e.physical_format||'',n:e.number_of_pages||'',b:arr(e.isbn_13)[0]||arr(e.isbn_10)[0]||'',k:e.key})).sort((a,b)=>b.y-a.y);
  h=L.length?`<p class="soft">${L.length} of ${r.size}. Choose an edition to point the shop links at it.</p><div class="scroll" tabindex="0" style="max-height:360px;overflow-y:auto"><table><thead><tr><th>Year</th><th>Publisher</th><th>Format</th><th>Shops</th></tr></thead><tbody>${L.map(e=>`<tr><td>${ext('https://openlibrary.org'+e.k,e.y||'Undated','')}</td><td>${esc(e.p)}</td><td>${esc([e.f,e.n&&e.n+' pages'].filter(Boolean).join(', '))}</td><td>${e.b?`<button class="btn" data-isbn="${esc(e.b)}">${esc(e.b)}</button>`:'No ISBN'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="soft">No editions listed.</p>'}catch{h='<p class="soft">Open Library did not return the editions. Reopen this book to try again.</p>'}
@@ -494,31 +521,31 @@ function drawCmp(){const C=compare,best=(v,f)=>{const n=C.map(f).filter(x=>x!=nu
 const box=(id,L,on)=>$(id).innerHTML=L.map(([v,n])=>`<label class="chip"><input type="checkbox" value="${v}"${on?' checked':''}>${n}</label>`).join('');
 const opts=L=>L.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
 box('fAccess',ACCESS);box('fFmt',FMTS.map(f=>[f,f]));box('fSrc',Object.entries(SRC),true);box('fMore',[['short','Shortlisted'],['unread','Not read yet'],['sum','Has a summary']]);
-$('a_lang').innerHTML=opts([['','Any language'],...LANG]);$('cond').innerHTML=opts(COND);$('cond').value=store.get('cond','any');$('kind').innerHTML=opts(KINDS);
+$('a_lang').innerHTML=opts([['','Any language'],...LANG]);$('cond').innerHTML=opts(COND);$('cond').value=store.get('cond','any');
 $('money').innerHTML=opts(Object.entries(sym).map(([k,s])=>[k,k+' '+s]));$('money').value=money;
-$('sorts').innerHTML=[['rel','Best match'],['cites','Most cited'],['new','Newest'],['old','Oldest'],['eds','Most editions'],['title','A to Z']].map(([v,n])=>`<button data-sort="${v}" aria-pressed="${v=='rel'}">${n}</button>`).join('');
-$('presets').innerHTML=PRESETS.map(p=>`<button data-preset="${esc(p)}">${esc(p)}</button>`).join('');
-$('jchips').innerHTML=['Nature','Medicine','Physics','History','Computer graphics','Economics','Psychology','Education'].map(p=>`<button data-jq="${p}">${p}</button>`).join('');
+$('sort').innerHTML=opts([['rel','Best match'],['cites','Most cited'],['new','Newest first'],['old','Oldest first'],['eds','Most editions'],['title','Title A to Z']]);
+const drawPresets=()=>$('presets').innerHTML=(kind=='journal'?['Nature','Physics','History','Economics','Psychology','Education']:PRESETS.slice(0,6)).map(p=>`<button data-preset="${esc(p)}">${esc(p)}</button>`).join('');
+$('kinds').innerHTML=KINDS.map(([v,n])=>`<button data-kind="${v}">${n}</button>`).join('');
 $('oakey').value=store.get('oakey','');
 const FIELDS=['q','a_title','a_author','a_subject','a_pub','a_from','a_to','a_lang'];let myHash='';
 function writeHash(){const u=new URLSearchParams;for(const f of FIELDS)if($(f).value)u.set(f.replace('a_',''),$(f).value);if(kind!='all')u.set('kind',kind);myHash='#'+u;if(location.hash!=myHash)location.hash=myHash}
 function readHash(){const u=new URLSearchParams(location.hash.slice(1));for(const f of FIELDS)$(f).value=u.get(f.replace('a_',''))||'';setKind(u.get('kind')||'all');return[...u].length}
-function setKind(k){kind=KINDS.some(x=>x[0]==k)?k:'all';$('kind').value=kind}
+function setKind(k){kind=KINDS.some(x=>x[0]==k)?k:'all';for(const b of $('kinds').children)b.setAttribute('aria-pressed',b.dataset.kind==kind);drawPresets()}
 const flip=(L,i,max)=>{const n=L.findIndex(x=>x.id==i.id);if(n>=0)L.splice(n,1);else{if(max&&L.length>=max)L.shift();L.push(i)}};
 const persist=()=>{store.set('compare',compare);store.set('saved',saved);store.set('read',read)};
 $('form').onsubmit=e=>{e.preventDefault();$('q').blur();search()};
-$('kind').onchange=()=>{kind=$('kind').value;if(term(params()))search()};
-$('a_lang').onchange=()=>{if(term(params()))search()};
+$('sort').onchange=()=>{sort=$('sort').value;draw()};
+$('freeOnly').onclick=()=>{const c=document.querySelector('#fAccess [value=free]');c.checked=!c.checked;draw()};
 $('fopen').onclick=()=>$('fs').showModal();
 $('fs').addEventListener('input',e=>{if(/^a_/.test(e.target.id))dirty=true;if(e.target.id=='cond')store.set('cond',$('cond').value);if(e.target.id!='oakey')draw()});
 $('fs').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'&&e.target.type!='checkbox')$('fshow').click()});
 $('fs').addEventListener('close',()=>{const miss=checked('fSrc').some(k=>!srcState[k]);if((dirty||miss)&&term(params()))search();else draw()});
 $('fshow').onclick=()=>$('fs').close();
-$('reset').onclick=()=>{for(const f of FIELDS)if(!/^(q|a_lang)$/.test(f)){if($(f).value)dirty=true;$(f).value=''}$('minCite').value='';document.querySelectorAll('#fs .chip input').forEach(x=>x.checked=!!x.closest('#fSrc'));draw()};
+$('reset').onclick=()=>{for(const f of FIELDS)if(f!='q'){if($(f).value)dirty=true;$(f).value=''}$('minCite').value='';document.querySelectorAll('#fs .chip input').forEach(x=>x.checked=!!x.closest('#fSrc'));draw()};
 $('oakey').onchange=()=>store.set('oakey',$('oakey').value.trim());
-$('money').onchange=()=>{money=$('money').value;store.set('money',money);draw(true)};
+$('money').onchange=()=>{money=$('money').value;store.set('money',money)};
 $('more').onclick=()=>search(true);
-$('jform').onsubmit=e=>{e.preventDefault();jSearch($('jq').value)};
+$('q').addEventListener('input',()=>{if(!$('q').value.trim()&&!term(params())){run++;ctl?.abort();document.body.classList.add('home')}});
 $('trayX').onclick=()=>{compare=[];persist();draw()};
 $('trayGo').onclick=()=>{drawCmp();$('cmp').showModal()};
 $('cstyle').innerHTML=opts(Object.entries(STY));$('cstyle').value=style;$('dTitle').value=docTitle;$('dName').value=me;
@@ -541,10 +568,14 @@ const csv=L=>save('book-finder.csv','\ufeff'+table([['Title','Authors','Year','T
 $('csv').onclick=()=>csv(visible());
 const copy=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=o,1800)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,find=id=>known.get(id)||[...saved,...read,...compare].find(x=>x.id==id),k=['save','read','cmp'].find(x=>d[x]);
- if(d.v){go(d.v);scrollTo(0,0);if(d.v=='journals'&&!journals.length)jSearch('Nature')}
+ if(d.v){go(d.v);scrollTo(0,0)}
+ else if(d.kind){setKind(d.kind);if(term(params()))search()}
+ else if(d.sv){for(const x of b.parentElement.children){x.setAttribute('aria-pressed',x==b);$('w-'+x.dataset.sv).hidden=x!=b}}
+ else if(d.jump){const x=$(d.jump).closest('details');x.open=true;x.scrollIntoView({block:'start'})}
+ else if('more' in d){b.previousElementSibling.classList.remove('cut');b.remove()}
  else if(d.preset){$('q').value=d.preset;search();scrollTo(0,0)}
- else if(d.jq)jSearch(d.jq);
- else if(d.sort||d.mode){if(d.sort)sort=d.sort;else mode=d.mode;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x==b);draw()}
+
+ else if(d.mode){mode=d.mode;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x==b);draw()}
  else if(d.open){if($('cmp').open)$('cmp').close();open(d.open)}
  else if('close' in d)b.closest('dialog').close();
  else if(k){const i=find(d[k]),inCmp=b.closest('#cmp');flip(listOf(k),i,k=='cmp'&&4);persist();
@@ -552,7 +583,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(k=='cmp')for(const x of document.querySelectorAll('[data-cmp][aria-pressed=true]'))if(!compare.some(y=>y.id==x.dataset.cmp)){x.setAttribute('aria-pressed',false);x.textContent=TOG.cmp[0]}
   tray();drawLists();if(inCmp)compare.length?drawCmp():$('cmp').close()}
  else if(d.cond){$('cond').value=d.cond;store.set('cond',d.cond);drawShops(cur,cur.pick)}
- else if(d.isbn){cur.pick=d.isbn;drawShops(cur,d.isbn);$('dShops').parentElement.scrollIntoView()}
+ else if(d.isbn){cur.pick=d.isbn;drawShops(cur,d.isbn);const x=$('dShops').closest('details');x.open=true;x.scrollIntoView()}
  else if(d.copy)copy(b,toText(cite(cur)));
  else if(d.dl)exportRefs(d.dl,b,[cur],fname(cur));
  else if(d.addref){addRefs([cur]);b.textContent='Added'}
@@ -572,9 +603,8 @@ document.addEventListener('change',e=>{if(e.target.dataset.note){refNotes[e.targ
 document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
 for(const d of['dlg','cmp','fs','mail'])$(d).addEventListener('click',e=>{if(e.target==$(d))$(d).close()});
 $('dlg').addEventListener('close',()=>{detailRun++;persist();draw()});
-addEventListener('hashchange',()=>{if(location.hash!=myHash&&readHash())search()});
-if(!readHash())$('q').value='On the Origin of Species';
-search();
+addEventListener('hashchange',()=>{if(location.hash!=myHash){readHash();go('compare');if(term(params()))search()}});
+go('compare');readHash()&&term(params())?search():drawLists();
 }
 
 </script></body></html>
