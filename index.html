@@ -99,6 +99,11 @@ nav div{grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.three button{font-weight:600;font-size:16px;padding:0 6px}
 #dSum{margin:24px 0 14px;max-width:65ch}#dSum p.cut{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .rows .shop{padding:6px 0}.note summary{min-height:40px;font-size:15px}.note summary:after{display:none}
+#form input{padding-right:106px}#form .cam{right:52px;background:none}#form .cam svg{stroke:var(--plum);width:26px;stroke-width:2;stroke-linejoin:round}
+.scanb{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}.scanb svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.cb{padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}.pick{position:relative;font-size:17px;min-height:54px;margin:0;cursor:pointer}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid #f0713a;outline-offset:2px}
+#cam form{padding:0}#cam .cb{position:relative}#camGo{position:sticky;bottom:12px;box-shadow:0 0 0 8px var(--bg);z-index:2}#camGo:disabled{opacity:1;background:var(--panel);color:var(--ink)}
+.shot{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}.shot img{width:84px;height:112px;object-fit:cover;border-radius:8px;background:var(--panel)}#camF{margin-top:12px;grid-template-columns:minmax(0,1fr) 92px}
 @media(max-width:360px){.fare{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -115,7 +120,7 @@ nav div{grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}
 <path fill="#8a3a1c" d="M352 222h196v9H352zM366 231h9v32h-9zM525 231h9v32h-9z"/><path fill="#fff" d="M400 214q25-15 50-2 25-13 50 2v8H400z"/><path fill="#e8cfc9" d="M450 212q25-13 50 2v8h-50z"/><path stroke="#c98" stroke-width="2" d="M410 214q16-7 32 0M458 214q16-7 32 0" fill="none"/>
 <path fill="#1f6f77" d="M366 192q18-24 36 0z"/><path fill="#ffd166" d="M382 192h4v26h-4zM374 217h20v5h-20z"/><path fill="#fff3cf" opacity=".5" d="m368 193-10 28h52l-10-28z"/></svg>
 <div class="in"><h1>Book finder</h1><p class="lead">Search millions of free books, papers and journals.</p>
-<form id="form" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Title, author, topic, ISBN or DOI" placeholder="Title, author, topic or ISBN"><button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form></div></header>
+<form id="form" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Title, author, topic, ISBN or DOI" placeholder="Title, author or ISBN"><button type="button" class="cam" data-scan aria-label="Scan a book with the camera"><svg viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button><button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form></div></header>
 <main class="in">
 <section id="v-compare"><div class="tabs" id="kinds" role="group" aria-label="What to search"></div>
 <div id="home"><h2>Popular searches</h2><div class="wrapc" id="presets"></div></div>
@@ -124,7 +129,7 @@ nav div{grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}
 <div id="list" class="list"></div><button id="more" hidden>Show more results</button>
 <details class="acc" id="elseD"><summary>Not here? Search other sites</summary><p class="soft">Each opens with your search filled in.</p><h3>Free to read</h3><div class="links" id="free"></div><h3>Library catalogues and search engines</h3><div class="links" id="else"></div></details>
 <button class="link" id="csv">Download these results as a spreadsheet</button></div></section>
-<section id="v-short" hidden><div class="seg two" role="group" aria-label="Saved lists"><button data-sv="short" aria-pressed="true">Saved</button><button data-sv="read" aria-pressed="false">Read</button></div><div id="w-short"></div><div id="w-read" hidden></div></section>
+<section id="v-short" hidden><div class="seg two" role="group" aria-label="Saved lists"><button data-sv="short" aria-pressed="true">Saved</button><button data-sv="read" aria-pressed="false">Read</button></div><button class="scanb" data-scan><svg viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Scan a book</button><div id="w-short"></div><div id="w-read" hidden></div></section>
 <section id="v-cite" hidden><div class="seg two" role="group" aria-label="Citation tools"><button data-ct="refs" aria-pressed="true">References</button><button data-ct="people" aria-pressed="false">Contacts</button></div>
 <div id="c-refs"><label>Citation style<select id="cstyle"></select></label>
 <form id="addRef" class="bar"><input id="addQ" aria-label="Add by DOI, ISBN or full reference" placeholder="Add a DOI, ISBN or reference"><button class="go">Add</button></form><p class="soft" id="addMsg" role="status"></p>
@@ -153,6 +158,12 @@ nav div{grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}
 <details class="acc"><summary>Display and shopping</summary><h3>Show results as</h3><div class="wrapc"><button data-mode="list" aria-pressed="true">List</button><button data-mode="covers" aria-pressed="false">Covers</button><button data-mode="picks" aria-pressed="false">Best picks</button></div><label>Buying condition<select id="cond"></select></label><label>Currency<select id="money"></select></label>
 <label>OpenAlex key (optional)<input id="oakey" type="password" autocomplete="off"></label><p class="soft">OpenAlex limits searches without a key. A <a href="https://openalex.org/settings/api" target="_blank" rel="noopener">free key</a> raises the limit. It stays in this browser and goes only to OpenAlex.</p></details>
 </div><div class="ff"><button id="reset">Clear all</button><button class="go" id="fshow">Show results</button></div></dialog>
+<dialog id="cam" class="sheet" aria-label="Scan a book"><div class="fh"><h2>Scan a book</h2><button data-close aria-label="Close">×</button></div><div class="cb">
+<p class="soft" id="camTip">Photograph the barcode on the back for the surest match, or the front cover.</p>
+<div class="two"><label class="btn main pick">Take a photo<input type="file" id="camA" accept="image/*" capture="environment"></label><label class="btn pick">Choose a photo<input type="file" id="camB" accept="image/*"></label></div>
+<div id="camOut" hidden><div class="shot"><img id="camImg" alt="Your photo"><p id="camMsg" role="status"></p></div><form id="camF" class="bar" hidden><input id="camQ" aria-label="Words to search for" autocomplete="off"><button class="go">Search</button></form><div id="camL"></div>
+<details class="acc" id="camM" hidden><summary>Not listed? Save it with your photo</summary><form id="camS"><label>Title<input id="camT" required></label><label>Author<input id="camW"></label><button class="go">Save this book</button></form></details></div>
+<p class="soft">Your photo stays on this device. Only the ISBN or the words read from it are looked up.</p><button class="go" id="camGo" hidden></button></div></dialog>
 <dialog id="mail" class="sheet" aria-label="Contact"></dialog>
 <dialog id="dlg" aria-label="Details"></dialog><dialog id="cmp" aria-label="Comparison"></dialog>
 <script>
@@ -309,7 +320,8 @@ function visible(){const a=checked('fAccess'),f=checked('fFmt'),src=checked('fSr
  const L=items.filter(i=>i.sources.some(s=>src.includes(s.src))&&(!a.length||a.some(x=>x=='buy'?buyable(i):i[x]))&&(!f.length||f.some(x=>fmts(i).includes(x)))&&(!mc||(i.cites||0)>=mc)&&(!m.includes('short')||has(saved,i))&&(!m.includes('unread')||!has(read,i))&&(!m.includes('sum')||i.summary)&&(!(p.from||p.to)||i.year&&(!p.from||i.year>=p.from)&&(!p.to||i.year<=p.to))&&(!p.lang||!i.langs.length||i.langs.includes(p.lang[0])));
  const words=norm(term(p)).split(' ').filter(w=>w.length>2),hit=i=>{const t=norm(i.title+' '+i.authors.join(' '));if(!words.every(w=>t.includes(w)))return 0;const h=norm(i.title.split(/[:;]/)[0]).replace(/^(the|an?) /,''),q=words.join(' ');return h==q?3:h.startsWith(q)?2:1};
  const by={rel:words.length&&kind!='journal'?(a,b)=>hit(b)-hit(a):null,new:(a,b)=>b.year-a.year,old:(a,b)=>(a.year||9999)-(b.year||9999),cites:(a,b)=>(b.cites||0)-(a.cites||0),eds:(a,b)=>b.editions-a.editions,title:(a,b)=>a.title.localeCompare(b.title)}[sort];return by?L.sort(by):L}
-const cover=(i,tag='button')=>{let h=0;for(const c of i.title)h=h*31+c.charCodeAt(0)|0;const[b,c]=CLOTH[Math.abs(h)%CLOTH.length];return`<${tag} class="cov" ${tag=='button'?`data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true"`:''} style="background:${b};color:${c}"><span>${esc(i.title.slice(0,70))}</span>${safe(i.cover)?`<img loading="lazy" alt="" src="${esc(safe(i.cover))}">`:''}</${tag}>`};
+const pic=u=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)?u:safe(u);
+const cover=(i,tag='button')=>{let h=0;for(const c of i.title)h=h*31+c.charCodeAt(0)|0;const[b,c]=CLOTH[Math.abs(h)%CLOTH.length];return`<${tag} class="cov" ${tag=='button'?`data-open="${esc(i.id)}" tabindex="-1" aria-hidden="true"`:''} style="background:${b};color:${c}"><span>${esc(i.title.slice(0,70))}</span>${pic(i.cover)?`<img loading="lazy" alt="" src="${esc(pic(i.cover))}">`:''}</${tag}>`};
 const KN={book:'Book',article:'Article',preprint:'Preprint or thesis',journal:'Journal'};
 const by=i=>i.authors.length?i.authors.slice(0,3).join(', ')+(i.authors.length>3?' and others':''):'';
 const metaLine=i=>[by(i),i.year||'',i.journal&&i.journal+(i.volume?' '+i.volume:'')+(i.issue?'('+i.issue+')':''),i.kind=='journal'?i.publisher:''].filter(Boolean).join(' · ');
@@ -322,7 +334,7 @@ const avail=i=>{const f=fmts(i),l=low(i);const a=i.free?`<b>Free</b>${f.length?'
 const sym={USD:'$',GBP:'£',EUR:'€',CAD:'C$',AUD:'A$',INR:'₹'};
 const fare=i=>{const l=low(i);const[a,b]=i.free?['Free',fmts(i).slice(0,2).join(', ')||'to read']:l?[sym[money]+l[1].toFixed(2),'at '+l[0]]:i.borrow?['Loan','online library']:i.kind=='book'?['Buy','or library']:i.kind=='journal'?[i.editions.toLocaleString(),'records']:['Check','publisher page'];return`<div class="fare${i.free?' free':''}">${esc(a)}<small>${esc(b)}</small></div>`};
 const short=t=>t.length>84?t.slice(0,80).replace(/[\s,:;]+\S*$/,'')+'…':t;
-const card=(i,inSaved)=>{known.set(i.id,i);return`<article class="res${inSaved?' saved':''}">${cover(i)}<div><h3><button data-open="${esc(i.id)}">${esc(short(i.title))}</button></h3><p class="soft one">${esc(metaLine(i))}</p><p class="av">${avail(i)}</p>${inSaved?`<div class="mini">${tog('cmp',i)}${tog('read',i)}<button data-save="${esc(i.id)}">Remove</button></div>`:i.summary?`<p class="soft sum">${esc(i.summary.slice(0,260))}</p>`:''}</div>${inSaved||i.kind=='journal'?'':tog('save',i).replace('<button','<button class="sv"')}</article>`};
+const card=(i,inSaved)=>{known.set(i.id,i);return`<article class="res${inSaved?' saved':''}">${cover(i)}<div><h3><button data-open="${esc(i.id)}">${esc(short(i.title))}</button></h3><p class="soft one">${esc(metaLine(i))}</p><p class="av">${avail(i)}</p>${inSaved=='scan'?`<div class="mini">${tog('save',i)}${tog('cmp',i)}</div>`:inSaved?`<div class="mini">${tog('cmp',i)}${tog('read',i)}<button data-save="${esc(i.id)}">Remove</button></div>`:i.summary?`<p class="soft sum">${esc(i.summary.slice(0,260))}</p>`:''}</div>${inSaved||i.kind=='journal'?'':tog('save',i).replace('<button','<button class="sv"')}</article>`};
 const tile=i=>{known.set(i.id,i);return`<div class="tile">${cover(i)}<button data-open="${esc(i.id)}">${esc(i.title)}</button><p class="soft">${avail(i)}</p></div>`};
 const rowOf=i=>{known.set(i.id,i);return`<button class="lvl" data-open="${esc(i.id)}"><span><strong>${esc(i.title)}</strong><span class="soft">${esc(metaLine(i))}</span><span class="av">${avail(i)}</span></span></button>`};
 function picks(L){const top=(f,L2=L)=>[...L2].filter(f).sort((a,b)=>f(b)-f(a))[0];
@@ -336,7 +348,7 @@ const drawLists=()=>{$('w-short').innerHTML=saved.length?saved.map(i=>card(i,tru
  $('w-read').innerHTML=read.length?read.map(i=>card(i,true).replace(/<button data-save=.*?<\/button>/,'')).join(''):'<p class="empty">Mark a saved book as read and it appears here.</p>';
  drawRefs();drawPeople()};
 function go(v){view=v;document.body.classList.toggle('search',v=='compare');document.body.classList.toggle('home',v=='compare'&&!term(params()));for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!='v-'+v;for(const a of document.querySelectorAll('nav button'))a.toggleAttribute('aria-current',a.dataset.v==v);tray()}
-function tray(){$('tray').hidden=!compare.length||view!='compare'&&view!='short';$('trayT').textContent=`${compare.length} of 4: `+compare.map(i=>i.title).join(', ');$('trayGo').disabled=compare.length<2;$('trayGo').textContent=compare.length<2?'Add one more':'Compare'}
+function tray(){$('camGo').hidden=!compare.length;$('camGo').disabled=compare.length<2;$('camGo').textContent=compare.length<2?'1 book to compare. Scan another':`Compare ${compare.length} books`;$('tray').hidden=!compare.length||view!='compare'&&view!='short';$('trayT').textContent=`${compare.length} of 4: `+compare.map(i=>i.title).join(', ');$('trayGo').disabled=compare.length<2;$('trayGo').textContent=compare.length<2?'Add one more':'Compare'}
 const drawElse=()=>{const t=term(params());$('free').innerHTML=[...FREE,...LIBS.filter(l=>FREEISH.test(l[0]))].map(([n,u])=>ext(u(t),n)).join('');$('else').innerHTML=LIBS.filter(l=>!FREEISH.test(l[0])).map(([n,u])=>ext(u(t),n)).join('')};
 
 /* ---------- citations ---------- */
@@ -517,7 +529,44 @@ function drawCmp(){const C=compare,best=(v,f)=>{const n=C.map(f).filter(x=>x!=nu
  ['Shops',i=>buyable(i)?shopsFor(c).slice(0,6).map(s=>ext(shopUrl(s,i,c,buyTerm(i)),s[0],'')).join('<br>'):none],['Times cited',i=>i.cites!=null?mark(best(i.cites,x=>x.cites),i.cites.toLocaleString()):none],['References',i=>i.refs||none],['Editions',i=>i.editions?mark(best(i.editions,x=>x.editions),i.editions):none],['Publisher',i=>esc(i.journal||i.publisher)||none],['Languages',i=>esc(i.langs.slice(0,6).map(langName).join(', '))||none],['ISBN or DOI',i=>esc(i.isbn[0]||i.doi)||none],['Sources',i=>i.sources.map(s=>ext(s.url,SRC[s.src],'')).join('<br>')]];
  $('cmp').innerHTML=`<div class="dh"><h2>Comparison</h2><div class="acts"><button class="btn" data-bibs>Export .bib</button><button class="btn" data-close>Close</button></div></div><div class="db"><div class="scroll"><table><thead><tr><th></th>${C.map(i=>{known.set(i.id,known.get(i.id)||i);return`<th scope="col">${cover(i,'div')}<p>${esc(i.title)}</p><div class="acts"><button class="btn" data-open="${esc(i.id)}">Open</button><button class="btn" data-cmp="${esc(i.id)}">Remove</button></div></th>`}).join('')}</tr></thead><tbody>${R.map(([n,f])=>`<tr><th scope="row">${n}</th>${C.map(i=>`<td>${f(i)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
 
+/* ---------- scan a book: barcode first, then the words on the cover. Everything here runs on the device ---------- */
+const LIB=new URL('lib/scan/',document.baseURI).href,loaded={};
+const script=f=>loaded[f]??=new Promise((ok,no)=>{const e=document.createElement('script');e.src=LIB+f;e.onload=ok;e.onerror=()=>{delete loaded[f];no(new Error('load'))};document.head.append(e)});
+const isbnOk=t=>{const d=t.replace(/[^\dXx]/g,'').toUpperCase();if(/^97[89]\d{10}$/.test(d))return[...d].reduce((a,c,n)=>a+c*(n%2?3:1),0)%10==0?d:'';if(/^\d{9}[\dX]$/.test(d))return[...d].reduce((a,c,n)=>a+(c=='X'?10:+c)*(10-n),0)%11==0?d:'';return''};
+let scanRun=0,ocr=null,shot='';
+const camSay=t=>$('camMsg').textContent=t;
+const picture=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image;m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=()=>{URL.revokeObjectURL(u);no(new Error('image'))};m.src=u});
+const canvas=(m,max)=>{const k=Math.min(1,max/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);c.getContext('2d',{willReadFrequently:true}).drawImage(m,0,0,c.width,c.height);return c};
+function thumb(m){const c=document.createElement('canvas');c.width=160;c.height=240;const k=Math.max(160/m.naturalWidth,240/m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;c.getContext('2d').drawImage(m,(160-w)/2,(240-h)/2,w,h);return c.toDataURL('image/jpeg',.72)}
+async function barcode(m){await script('zxing_reader.js');ZXingWASM.prepareZXingModule({overrides:{locateFile:(p,b)=>p.endsWith('.wasm')?LIB+'zxing_reader.wasm':b+p}});
+ for(const max of[1600,2800,900]){if(max==2800&&Math.max(m.naturalWidth,m.naturalHeight)<=1600)continue;const c=canvas(m,max),R=await ZXingWASM.readBarcodes(c.getContext('2d').getImageData(0,0,c.width,c.height),{formats:['EAN-13'],tryHarder:true,tryRotate:true,maxNumberOfSymbols:6});for(const x of R){const i=isbnOk(x.text);if(i)return i}}return''}
+async function readWords(m,mode='11'){await script('tesseract.min.js');ocr??=await Tesseract.createWorker('eng',1,{workerPath:LIB+'worker.min.js',corePath:LIB.replace(/\/$/,''),langPath:LIB.replace(/\/$/,'')});await ocr.setParameters({tessedit_pageseg_mode:mode});return(await ocr.recognize(canvas(m,1500))).data}
+function coverLines(d){return d.lines.map(l=>{const w=l.words.filter(w=>w.confidence>55&&/\p{L}{2,}|^\p{L}$/u.test(w.text));return{t:w.map(x=>x.text.replace(/[^\p{L}\p{N}'’-]/gu,'')).filter(Boolean).join(' '),h:Math.max(0,...w.map(x=>x.bbox.y1-x.bbox.y0)),y:l.bbox.y0}}).filter(l=>l.t.length>2&&!/bestsell|edition|foreword|introduction|author of|winner|a novel|translated|classics?$|penguin|vintage|oxford world/i.test(l.t)).sort((a,b)=>b.h-a.h).slice(0,7)}
+const near=(a,b)=>{if(a==b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]==b[j]){i++;j++}else{if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return e+(a.length-i)+(b.length-j)<=1};
+const matchScore=(i,words)=>{const T=norm(i.title.split(/[:;(]/)[0]).split(' ').filter(w=>w.length>2||/\d/.test(w)),inn=w=>words.some(x=>near(x,w)),sur=norm(i.authors[0]||'').split(' ').pop();return(T.length?T.filter(inn).length/T.length:0)*.65+(sur&&inn(sur)?.35:0)};
+const showCam=L=>{$('camL').innerHTML=L.map(i=>card(i,'scan')).join('');$('camM').hidden=false};
+async function camIsbn(isbn,me){camSay(`Found ISBN ${isbn}. Looking it up…`);const p={q:'',isbn,kind:'book'},R=await Promise.allSettled([API.ol(p,1),API.ia(p,1),API.cr(p,1)]);if(me!=scanRun)return;
+ const L=add(R.flatMap(x=>x.value?.list||[]),[]).slice(0,4);for(const i of L){i.isbn=uniq([isbn,...i.isbn])}$('camQ').value=isbn;$('camF').hidden=false;
+ camSay(L.length?`Found it from ISBN ${isbn}.`:R.every(x=>x.status=='rejected')?`ISBN ${isbn} was read, but the libraries did not answer. Check your connection and press Search.`:`ISBN ${isbn} was read, but no free library lists it. You can save it below.`);showCam(L);if(!L.length)$('camM').open=true}
+async function camWords(qs,words,me){let L=[],failed=0;for(const q of uniq(qs)){camSay(`Looking for “${q}”…`);try{const r=await API.ol({q,isbn:'',kind:'book'},1);add(r.list,L)}catch{failed++}if(me!=scanRun)return;L.sort((a,b)=>matchScore(b,words)-matchScore(a,words)||b.editions-a.editions);if(L[0]&&matchScore(L[0],words)>=.8)break}
+ const sure=L[0]&&matchScore(L[0],words)>=.8;L=L.filter((i,n)=>n<5&&matchScore(i,words)>.2);camSay(L.length?(sure?'This looks like your book. Check the title.':'These are the closest matches. If none is right, edit the words or scan the barcode.'):failed?'The library did not answer. Check your connection and press Search.':'No match yet. Edit the words, or photograph the barcode on the back.');showCam(L)}
+async function scan(f){if(!f)return;const me=++scanRun;$('camOut').hidden=false;$('camF').hidden=$('camM').hidden=true;$('camM').open=false;$('camL').innerHTML='';$('camT').value=$('camW').value='';camSay('Looking for a barcode…');
+ let m;try{m=await picture(f)}catch{camSay('That photo could not be opened. Try taking it again.');return}if(me!=scanRun)return;shot=thumb(m);$('camImg').src=shot;
+ try{const i=await barcode(m);if(me!=scanRun)return;if(i)return await camIsbn(i,me)}catch{}
+ if(me!=scanRun)return;camSay('No barcode, so reading the words. The first time takes a little longer…');
+ try{const d=await readWords(m);if(me!=scanRun)return;for(const x of d.text.match(/(?:97[89][- ]?)?(?:\d[- ]?){9}[\dXx]/g)||[]){const i=isbnOk(x);if(i)return await camIsbn(i,me)}
+ let L=coverLines(d);if(L.length<2){const M=coverLines(await readWords(m,'3'));if(me!=scanRun)return;if(M.length>L.length)L=M}const words=L.flatMap(l=>norm(l.t).split(' '));$('camF').hidden=false;$('camQ').value=L.slice(0,3).sort((a,b)=>a.y-b.y).map(l=>l.t).join(' ').split(' ').slice(0,9).join(' ');$('camT').value=L[0]?.t||'';
+ if(!L.length){camSay('No words could be read. Try again closer, straight on and in good light, or type the title.');showCam([]);return}
+ const j=(...n)=>n.map(k=>L[k]?.t).filter(Boolean).join(' ');await camWords([j(0,1),j(0,1,2),j(0),j(0,2),j(1,2),j(1)].filter(Boolean),words,me)}
+ catch(e){if(me==scanRun){camSay('The words could not be read. Type the title instead, or try another photo.');$('camF').hidden=false;showCam([])}}}
+
 /* ---------- wiring ---------- */
+for(const x of['camA','camB'])$(x).onchange=()=>{const f=$(x).files[0];$(x).value='';scan(f)};
+$('camF').onsubmit=e=>{e.preventDefault();const t=$('camQ').value.trim(),i=isbnOk(t),me=++scanRun;if(!t)return;$('camL').innerHTML='';i?camIsbn(i,me):camWords([t],norm(t).split(' '),me)};
+$('camS').onsubmit=e=>{e.preventDefault();const t=$('camT').value.trim(),q=$('camQ').value,i={...mk('ol','',{title:t,authors:$('camW').value.split(/,| and /).map(x=>x.trim()).filter(Boolean),cover:shot,isbn:[isbnOk(q)].filter(Boolean)}),sources:[]};newId(i);if(!has(saved,i))saved.push(i);persist();$('camM').open=false;camSay('Saved with your photo.');showCam([i]);drawLists();tray()};
+$('camGo').onclick=()=>{$('cam').close();drawCmp();$('cmp').showModal()};
+$('cam').addEventListener('close',()=>{scanRun++;ocr?.terminate();ocr=null});
+
 const box=(id,L,on)=>$(id).innerHTML=L.map(([v,n])=>`<label class="chip"><input type="checkbox" value="${v}"${on?' checked':''}>${n}</label>`).join('');
 const opts=L=>L.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
 box('fAccess',ACCESS);box('fFmt',FMTS.map(f=>[f,f]));box('fSrc',Object.entries(SRC),true);box('fMore',[['short','Shortlisted'],['unread','Not read yet'],['sum','Has a summary']]);
@@ -577,6 +626,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
  else if(d.mode){mode=d.mode;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x==b);draw()}
  else if(d.open){if($('cmp').open)$('cmp').close();open(d.open)}
+ else if('scan' in d){$('camOut').hidden=true;tray();$('cam').showModal()}
  else if('close' in d)b.closest('dialog').close();
  else if(k){const i=find(d[k]),inCmp=b.closest('#cmp');flip(listOf(k),i,k=='cmp'&&4);persist();
   const on=has(listOf(k),i);for(const x of document.querySelectorAll(`[data-${k}]`))if(x.dataset[k]==i.id&&!x.closest('#cmp')){x.setAttribute('aria-pressed',on);x.textContent=TOG[k][+on]}
@@ -601,7 +651,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.jp)issues(cur,()=>true,cur.jp+ +d.jp,cur.jy)});
 document.addEventListener('change',e=>{if(e.target.dataset.note){refNotes[e.target.dataset.note]=e.target.value;keepRefs()}if(e.target.id=='dStyle'){setStyle(e.target.value);drawCite(cur)}if(e.target.dataset.price){(prices[cur.id]??={})[e.target.dataset.price]=e.target.value;store.set('prices',prices)}});
 document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
-for(const d of['dlg','cmp','fs','mail'])$(d).addEventListener('click',e=>{if(e.target==$(d))$(d).close()});
+for(const d of['dlg','cmp','fs','mail','cam'])$(d).addEventListener('click',e=>{if(e.target==$(d))$(d).close()});
 $('dlg').addEventListener('close',()=>{detailRun++;persist();draw()});
 addEventListener('hashchange',()=>{if(location.hash!=myHash){readHash();go('compare');if(term(params()))search()}});
 go('compare');readHash()&&term(params())?search():drawLists();
